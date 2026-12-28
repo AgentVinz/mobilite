@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://intervals.icu; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17483f">
+<meta name="apple-mobile-web-app-title" content="Mobilité">
+<title>Mobilité – test</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Test sur ton iPhone</h1>
+<p id="install" class="note"></p>
+
+<section>
+<h2>1. Entraînements</h2>
+<p>Ta clé se trouve dans les réglages d'Intervals.icu, rubrique développeur. Elle reste sur ce téléphone et n'est envoyée qu'à Intervals.icu.</p>
+<form id="keyForm">
+<label for="key">Clé API Intervals.icu</label>
+<input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+<button>Récupérer mes activités</button>
+</form>
+<button id="forget" class="quiet" type="button" hidden>Effacer la clé de ce téléphone</button>
+<p id="syncStatus" role="status"></p>
+<ul id="activities"></ul>
+</section>
+
+<section>
+<h2>2. Voix et écran allumé</h2>
+<p>Un exercice de 60 secondes. Avant de commencer, règle le verrouillage automatique sur 30 secondes (Réglages, Luminosité et affichage). Monte le son, puis ne touche plus au téléphone.</p>
+<p id="exercise">Étirement des ischios</p>
+<p id="clock" aria-live="off">60</p>
+<button id="start" type="button">Démarrer</button>
+<p id="lockStatus" role="status"></p>
+<fieldset id="feedback" hidden>
+<legend>As-tu constaté ceci ?</legend>
+<label><input type="checkbox" id="heard"> J'ai entendu la voix en français</label>
+<label><input type="checkbox" id="stayed"> L'écran est resté allumé</label>
+</fieldset>
+</section>
+
+<section>
+<h2>3. Hors ligne</h2>
+<p id="offlineStatus" role="status">Préparation…</p>
+<p>Quand c'est prêt, ferme l'app, active le mode avion, puis rouvre-la.</p>
+<label><input type="checkbox" id="offlineOk"> L'app s'est ouverte en mode avion</label>
+</section>
+
+<section>
+<h2>Résultat</h2>
+<p>Colle ce résumé dans notre conversation. Il ne contient ni ta clé ni tes activités.</p>
+<pre id="report"></pre>
+<button id="copy" type="button">Copier le résumé</button>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
