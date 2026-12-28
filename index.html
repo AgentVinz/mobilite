@@ -6,60 +6,139 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://intervals.icu; object-src 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#17483f">
+<meta name="theme-color" content="#f5f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111816" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="Mobilité">
-<title>Mobilité – test</title>
+<title>Mobilité</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="app">
 <main>
-<h1>Test sur ton iPhone</h1>
-<p id="install" class="note"></p>
-
-<section>
-<h2>1. Entraînements</h2>
-<p>Ta clé se trouve dans les réglages d'Intervals.icu, rubrique développeur. Elle reste sur ce téléphone et n'est envoyée qu'à Intervals.icu.</p>
-<form id="keyForm">
-<label for="key">Clé API Intervals.icu</label>
-<input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-<button>Récupérer mes activités</button>
-</form>
-<button id="forget" class="quiet" type="button" hidden>Effacer la clé de ce téléphone</button>
-<p id="syncStatus" role="status"></p>
-<ul id="activities"></ul>
+<section id="vue-jour" class="vue">
+  <p id="date" class="note"></p>
+  <h1 id="titre"></h1>
+  <p id="raison"></p>
+  <p id="fait" class="bandeau" hidden></p>
+  <div id="contenu-jour">
+    <div class="duree">
+      <button id="moins" class="rond" type="button" aria-label="Réduire la durée">−</button>
+      <p aria-live="polite"><strong id="minutes"></strong> min</p>
+      <button id="plus" class="rond" type="button" aria-label="Augmenter la durée">+</button>
+    </div>
+    <button id="lancer" type="button">Commencer la séance</button>
+    <p id="materiel" class="note"></p>
+    <h2>Au programme</h2>
+    <ol id="liste"></ol>
+    <button id="changer-jour" class="lien" type="button">Mon sport du jour a changé</button>
+  </div>
 </section>
 
-<section>
-<h2>2. Voix et écran allumé</h2>
-<p>Un exercice de 60 secondes. Avant de commencer, règle le verrouillage automatique sur 30 secondes (Réglages, Luminosité et affichage). Monte le son, puis ne touche plus au téléphone.</p>
-<p id="exercise">Étirement des ischios</p>
-<p id="clock" aria-live="off">60</p>
-<button id="start" type="button">Démarrer</button>
-<p id="lockStatus" role="status"></p>
-<fieldset id="feedback" hidden>
-<legend>As-tu constaté ceci ?</legend>
-<label><input type="checkbox" id="heard"> J'ai entendu la voix en français</label>
-<label><input type="checkbox" id="stayed"> L'écran est resté allumé</label>
-</fieldset>
+<section id="vue-semaine" class="vue" hidden>
+  <h1>Ma semaine</h1>
+  <p class="note">Touche un jour pour le modifier.</p>
+  <ul id="jours"></ul>
+  <details id="bloc-coller">
+    <summary>Coller une semaine</summary>
+    <label for="texte-semaine">Un jour par ligne : jour, sport, effort, moment</label>
+    <textarea id="texte-semaine" rows="8" autocapitalize="off" spellcheck="false" placeholder="lundi course facile soir"></textarea>
+    <button id="enregistrer-semaine" type="button">Enregistrer cette semaine</button>
+  </details>
+  <p id="etat-semaine" role="status"></p>
+  <label for="objectif">Date de ma prochaine course</label>
+  <input id="objectif" type="date">
 </section>
 
-<section>
-<h2>3. Hors ligne</h2>
-<p id="offlineStatus" role="status">Préparation…</p>
-<p>Quand c'est prêt, ferme l'app, active le mode avion, puis rouvre-la.</p>
-<label><input type="checkbox" id="offlineOk"> L'app s'est ouverte en mode avion</label>
-</section>
-
-<section>
-<h2>Résultat</h2>
-<p>Colle ce résumé dans notre conversation. Il ne contient ni ta clé ni tes activités.</p>
-<pre id="report"></pre>
-<button id="copy" type="button">Copier le résumé</button>
+<section id="vue-reglages" class="vue" hidden>
+  <h1>Réglages</h1>
+  <label class="ligne"><input id="voix" type="checkbox"> Voix pendant la séance</label>
+  <button id="essai-voix" class="second" type="button">Écouter la voix</button>
+  <h2>Mes entraînements</h2>
+  <p class="note">Ta clé reste sur ce téléphone et n'est envoyée qu'à Intervals.icu.</p>
+  <form id="keyForm">
+    <label for="key">Clé API Intervals.icu</label>
+    <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+    <button>Récupérer mes activités</button>
+  </form>
+  <button id="forget" class="lien" type="button" hidden>Effacer la clé de ce téléphone</button>
+  <p id="syncStatus" role="status"></p>
+  <ul id="activities"></ul>
+  <h2>Sauvegarde</h2>
+  <p class="note">Copie ta semaine et ton historique, puis garde-les dans Notes. La clé n'est pas incluse.</p>
+  <button id="copier" class="second" type="button">Copier ma sauvegarde</button>
+  <details>
+    <summary>Restaurer une sauvegarde</summary>
+    <label for="texte-sauvegarde">Colle ta sauvegarde</label>
+    <textarea id="texte-sauvegarde" rows="4" autocapitalize="off" spellcheck="false"></textarea>
+    <button id="restaurer" type="button">Remplacer mes données</button>
+  </details>
+  <p id="etat-sauvegarde" role="status"></p>
+  <p id="hors-ligne" class="note"></p>
+  <p class="note">En cas de douleur, arrête l'exercice. Si elle persiste, consulte un professionnel de santé. Photos : free-exercise-db.</p>
 </section>
 </main>
+<nav aria-label="Navigation principale">
+  <button type="button" data-vue="jour" aria-current="page">Aujourd'hui</button>
+  <button type="button" data-vue="semaine">Semaine</button>
+  <button type="button" data-vue="reglages">Réglages</button>
+</nav>
+</div>
+
+<div id="lecteur" role="dialog" aria-modal="true" aria-label="Séance en cours" hidden>
+  <header>
+    <button id="quitter" class="lien" type="button">Quitter</button>
+    <p id="position"></p>
+    <button id="son" class="lien" type="button"></button>
+  </header>
+  <div id="barre"><div></div></div>
+  <div class="cadre"><img id="photo" alt=""></div>
+  <div class="infos">
+    <p id="phase"></p>
+    <h2 id="nom"></h2>
+    <p id="compte" role="timer"></p>
+    <p id="consigne"></p>
+  </div>
+  <footer>
+    <div class="trois">
+      <button id="precedent" class="second" type="button">Précédent</button>
+      <button id="pause" type="button">Pause</button>
+      <button id="suivant" class="second" type="button">Suivant</button>
+    </div>
+    <button id="remplacer" class="lien" type="button">Remplacer cet exercice</button>
+  </footer>
+</div>
+
+<div id="bilan" hidden>
+  <h1>Séance terminée</h1>
+  <p id="texte-bilan"></p>
+  <button id="fermer-bilan" type="button">Retour à l'accueil</button>
+</div>
+
+<dialog id="fiche" aria-labelledby="fiche-nom">
+  <h2 id="fiche-nom"></h2>
+  <div class="deux"><div class="cadre"><img id="fiche-1" alt="Position de départ"></div><div class="cadre"><img id="fiche-2" class="seconde" alt="Position d'arrivée"></div></div>
+  <p id="fiche-texte"></p>
+  <button id="fiche-remplacer" class="second" type="button">Remplacer cet exercice</button>
+  <button class="fermer lien" type="button">Fermer</button>
+</dialog>
+
+<dialog id="edition" aria-labelledby="edition-titre">
+  <h2 id="edition-titre"></h2>
+  <label for="ed-sport">Sport</label><select id="ed-sport"></select>
+  <div id="ed-details">
+    <label for="ed-effort">Effort</label><select id="ed-effort"></select>
+    <label for="ed-moment">Moment</label><select id="ed-moment"></select>
+  </div>
+  <button id="ed-date" type="button">Seulement ce jour-là</button>
+  <button id="ed-toujours" class="second" type="button">Toutes les semaines</button>
+  <button class="fermer lien" type="button">Annuler</button>
+</dialog>
+
+<script src="exercices.js"></script>
+<script src="programme.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
